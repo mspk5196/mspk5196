@@ -52,6 +52,7 @@ Production platform used by **3 organizations and 500+ users**.
 
 ## 🏫 School ERP
 ### Administration & Finance Platform
+**Live**
 
 - 👥 **2,315 students**
 - 💳 Fee dues, receipts & Razorpay payments
@@ -66,6 +67,7 @@ Production platform used by **3 organizations and 500+ users**.
 ---
 
 ## 🏥 Hospital Management System
+**Live**
 
 - 🩺 Clinical, pharmacy, HR & payroll modules
 - 🕒 Biometric attendance & duty rosters
@@ -79,6 +81,7 @@ Production platform used by **3 organizations and 500+ users**.
 
 ## 🔐 Authentication Platform
 ### Centralized Identity & Authentication Service
+**Live:** [authservices.mspkapps.in](https://authservices.mspkapps.in)
 
 A common authentication layer designed for multiple applications.
 
