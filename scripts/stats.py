@@ -1,23 +1,51 @@
-"""Builds assets/{grades,contributions,languages}.svg from the GitHub GraphQL API."""
+"""Builds assets/{grades,contributions,rank}.svg from the GitHub GraphQL API."""
 import json, os, urllib.request
 from collections import Counter
 from html import escape
 
 USER = os.environ.get("GH_USER", "mspk5196")
 QUERY = """query($u:String!){user(login:$u){
- pullRequests{totalCount}
+ followers{totalCount} pullRequests{totalCount} issues{totalCount}
  repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){totalCount
-  nodes{languages(first:10){edges{size node{name color}}}}}
- contributionsCollection{contributionCalendar{totalContributions
+  nodes{stargazerCount}}
+ contributionsCollection{contributionYears contributionCalendar{totalContributions
   weeks{contributionDays{date contributionCount}}}}}}"""
 
-def fetch():
+def gql(query):
     req = urllib.request.Request("https://api.github.com/graphql",
-        json.dumps({"query": QUERY, "variables": {"u": USER}}).encode(),
+        json.dumps({"query": query, "variables": {"u": USER}}).encode(),
         {"Authorization": "bearer " + os.environ["GH_TOKEN"]})
     res = json.load(urllib.request.urlopen(req, timeout=30))
     if "errors" in res: raise SystemExit(res["errors"])
     return res["data"]["user"]
+
+def fetch():
+    u = gql(QUERY)
+    # GitHub only returns one year at a time, so ask for each year separately.
+    years = u["contributionsCollection"]["contributionYears"]
+    parts = " ".join(
+        f'y{y}: contributionsCollection(from:"{y}-01-01T00:00:00Z", to:"{y}-12-31T23:59:59Z")'
+        "{totalCommitContributions totalPullRequestReviewContributions contributionCalendar{totalContributions}}"
+        for y in years)
+    u["years"] = gql("query($u:String!){user(login:$u){" + parts + "}}")
+    return u
+
+def rank(u):
+    """Our own estimate, modelled on the github-readme-stats formula. Not an official GitHub rank."""
+    ys = u["years"].values()
+    exp = lambda x: 1 - 2 ** -x
+    lognorm = lambda x: x / (1 + x)
+    parts = [  # (score, weight)
+        (exp(sum(y["totalCommitContributions"] for y in ys) / 1000), 2),
+        (exp(u["pullRequests"]["totalCount"] / 50), 3),
+        (exp(u["issues"]["totalCount"] / 25), 1),
+        (exp(sum(y["totalPullRequestReviewContributions"] for y in ys) / 2), 1),
+        (lognorm(sum(r["stargazerCount"] for r in u["repositories"]["nodes"]) / 50), 4),
+        (lognorm(u["followers"]["totalCount"] / 10), 1)]
+    top = 100 * (1 - sum(s * w for s, w in parts) / sum(w for _, w in parts))
+    levels = [(1, "S"), (12.5, "A+"), (25, "A"), (37.5, "A-"), (50, "B+"),
+              (62.5, "B"), (75, "B-"), (87.5, "C+"), (100, "C")]
+    return next(g for limit, g in levels if top <= limit), top
 
 def text(x, y, s, size=13, color="#c9d1d9", anchor="start"):
     return f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" text-anchor="{anchor}">{escape(str(s))}</text>'
@@ -77,19 +105,16 @@ def build(u):
                  text(x + 18, 308, m[5:] + "/" + m[2:4], 11, "#8b949e", "middle")]
     card("contributions", 325, f"{cal['totalContributions']} contributions in the last year", body)
 
-    size, color = Counter(), {}
-    for r in u["repositories"]["nodes"]:
-        for e in r["languages"]["edges"]:
-            n = e["node"]["name"]
-            size[n] += e["size"]; color[n] = e["node"]["color"] or "#8b949e"
-    total = sum(size.values()) or 1
+    level, top_pct = rank(u)
+    total = sum(y["contributionCalendar"]["totalContributions"] for y in u["years"].values())
+    first = min(u["contributionsCollection"]["contributionYears"])
     body = []
-    for i, (n, s) in enumerate(size.most_common(6)):
-        y = 58 + i * 26
-        body += [text(20, y + 10, n),
-                 f'<rect x="150" y="{y}" width="{max(2, 560 * s / total):.1f}" height="12" rx="4" fill="{color[n]}"/>',
-                 text(800, y + 10, f"{100 * s / total:.1f}%", anchor="end")]
-    card("languages", 220, "Top languages (public repos)", body)
+    for x, big, small in ((20, level, f"Estimated rank (top {top_pct:.0f}%)"),
+                          (416, f"{total:,}", f"Total contributions since {first}")):
+        body += [f'<rect x="{x}" y="45" width="384" height="100" rx="8" fill="#161b22" stroke="#30363d"/>',
+                 text(x + 192, 100, big, 36, "#f2cc60", "middle"),
+                 text(x + 192, 128, small, 13, "#8b949e", "middle")]
+    card("rank", 165, "GitHub rank and contributions", body)
 
 if __name__ == "__main__":
     build(fetch())
