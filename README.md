@@ -96,6 +96,8 @@ A common authentication layer designed for multiple applications.
 **Tech:**  
 `Node.js` `JWT` `OAuth 2.0` `Redis` `PostgreSQL`
 
+[View code](https://github.com/mspk5196/AuthServer)
+
 ---
 
 ## ☁️ Self-Hosted Cloud Storage
@@ -113,6 +115,8 @@ A self-hosted storage platform designed around **user-owned infrastructure**, ke
 
 **Tech:**  
 `Go` `Wails` `React` `React Native`
+
+[View code](https://github.com/mspk5196/CloudStorage)
 
 ---
 
