@@ -192,7 +192,7 @@ Intelligent CCTV system combining surveillance with AI-powered voice interaction
 <p align="center">
   <img src="./assets/grades.svg" alt="GitHub grades" width="100%" />
   <img src="./assets/contributions.svg" alt="Contribution graph" width="100%" />
-  <img src="./assets/languages.svg" alt="Top languages" width="100%" />
+  <img src="./assets/rank.svg" alt="GitHub rank and total contributions" width="100%" />
 </p>
 
 ---
