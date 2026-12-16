@@ -10,9 +10,9 @@ I build and deploy **production software** across backend systems, mobile applic
 
 <p align="center">
   🚀 <b>3 Organizations</b> &nbsp;•&nbsp;
-  👥 <b>200+ Active Employees</b> &nbsp;•&nbsp;
-  📚 <b>3,000+ Users</b> &nbsp;•&nbsp;
-  🔌 <b>80+ APIs</b>
+  👥 <b>500+ TaskApp Users</b> &nbsp;•&nbsp;
+  🏫 <b>2,315 Students</b> &nbsp;•&nbsp;
+  ⚡ <b>128K+ Daily API Calls</b>
 </p>
 
 ---
@@ -34,7 +34,7 @@ I build and deploy **production software** across backend systems, mobile applic
 ## 🚀 TaskApp
 ### Enterprise Multi-Tenant Task & Workflow Platform
 
-Production platform used by **3 organizations and 200+ employees**.
+Production platform used by **3 organizations and 500+ users**.
 
 - 🏢 Multi-tenant architecture
 - 🔐 RBAC & hierarchical permissions
@@ -47,6 +47,33 @@ Production platform used by **3 organizations and 200+ employees**.
 
 **Tech:**  
 `Node.js` `Express` `MySQL` `React` `React Native` `Docker`
+
+---
+
+## 🏫 School ERP
+### Administration & Finance Platform
+
+- 👥 **2,315 students**
+- 💳 Fee dues, receipts & Razorpay payments
+- 🔐 Role-based access & audit logging
+- 🖥️ Web portal & 📱 mobile app
+
+**Tech:**  
+`Node.js` `Express` `MySQL` `React` `React Native` `Docker`
+
+[View code](https://github.com/mspk5196/AGN_Schools)
+
+---
+
+## 🏥 Hospital Management System
+
+- 🩺 Clinical, pharmacy, HR & payroll modules
+- 🕒 Biometric attendance & duty rosters
+
+**Tech:**  
+`Node.js` `Express` `MySQL` `React` `React Native`
+
+[View code](https://github.com/mspk5196/HMS)
 
 ---
 
@@ -64,28 +91,14 @@ A common authentication layer designed for multiple applications.
 - 📦 Public npm package
 
 **Tech:**  
-`Node.js` `JWT` `OAuth 2.0` `Redis` `MySQL`
-
----
-
-## 📚 Academic Management System
-### Production Academic Platform
-
-- 👥 **3,000+ users**
-- 🔌 **80+ REST APIs**
-- 🔐 Role-based access control
-- 📊 Academic workflows
-- 📱 React Native application
-- 🖥️ React administration portal
-- 🚀 Production deployment
-
-**Tech:**  
-`Node.js` `Express` `MySQL` `React` `React Native`
+`Node.js` `JWT` `OAuth 2.0` `Redis` `PostgreSQL`
 
 ---
 
 ## ☁️ Self-Hosted Cloud Storage
 ### Founder & Product Architect
+
+**Live:** [cloud.mspkapps.in](https://cloud.mspkapps.in)
 
 A self-hosted storage platform designed around **user-owned infrastructure**, keeping data on users' own hardware.
 
@@ -177,12 +190,9 @@ Intelligent CCTV system combining surveillance with AI-powered voice interaction
 # 📊 GitHub Stats
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=mspk5196&show_icons=true&hide_border=true&count_private=true" height="170"/>
-  <img src="https://github-readme-streak-stats-eight.vercel.app?user=mspk5196&hide_border=true" height="170"/>
-</p>
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=mspk5196&layout=compact&hide_border=true" height="170"/>
+  <img src="./assets/grades.svg" alt="GitHub grades" width="100%" />
+  <img src="./assets/contributions.svg" alt="Contribution graph" width="100%" />
+  <img src="./assets/languages.svg" alt="Top languages" width="100%" />
 </p>
 
 ---
