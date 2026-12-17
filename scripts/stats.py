@@ -71,19 +71,29 @@ def build(u):
         run = run + 1 if d["contributionCount"] else 0
         best = max(best, run)
 
-    # Grade thresholds are our own; edit them here.
-    stats = [("Contributions (1 yr)", cal["totalContributions"], (1000, 500, 200)),
-             ("Longest streak", best, (60, 30, 10)),
-             ("Public repos", u["repositories"]["totalCount"], (30, 20, 10)),
-             ("Pull requests", u["pullRequests"]["totalCount"], (100, 40, 10))]
+    # An empty today doesn't break the streak, because the day isn't over yet.
+    current = 0
+    recent = days if days[-1]["contributionCount"] else days[:-1]
+    for d in reversed(recent):
+        if not d["contributionCount"]:
+            break
+        current += 1
+
+    # Rating thresholds are our own; edit them here.
+    stats = [("Contributions", cal["totalContributions"], "", "in the last year", (1000, 500, 200)),
+             ("Longest streak", best, " days", "in a row, last year", (60, 30, 10)),
+             ("Public repos", u["repositories"]["totalCount"], "", "on GitHub", (30, 20, 10)),
+             ("Current streak", current, " days", "up to today", (60, 30, 10))]
+    words = {"S": "Excellent", "A": "Very good", "B": "Good", "C": "Growing"}
     body = []
-    for i, (label, v, cuts) in enumerate(stats):
+    for i, (label, v, unit, note, cuts) in enumerate(stats):
         x = 20 + i * 198
-        body += [f'<rect x="{x}" y="45" width="186" height="100" rx="8" fill="#161b22" stroke="#30363d"/>',
-                 text(x + 93, 85, grade(v, cuts), 32, "#f2cc60", "middle"),
-                 text(x + 93, 110, v, 18, anchor="middle"),
-                 text(x + 93, 130, label, 12, "#8b949e", "middle")]
-    card("grades", 165, "Grades", body)
+        body += [f'<rect x="{x}" y="45" width="186" height="125" rx="8" fill="#161b22" stroke="#30363d"/>',
+                 text(x + 93, 70, label, 14, anchor="middle"),
+                 text(x + 93, 108, f"{v:,}{unit}", 30, "#f2cc60", "middle"),
+                 text(x + 93, 130, note, 12, "#8b949e", "middle"),
+                 text(x + 93, 155, words[grade(v, cuts)], 13, "#39d353", "middle")]
+    card("grades", 190, "GitHub activity", body)
 
     colors = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
     top = max([d["contributionCount"] for d in days] + [1])
